@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pomodoro e task manager</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <div class="app-container">
+
+        <div class="card task-list-card">
+            <div class="card-content">
+
+                <div class="empty-state">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="60" height="60"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                        class="lucide lucide-clipboard-list">
+                        <rect width="8" height="4" x="8" y="2" rx="1" ry="1" />
+                        <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" />
+                        <path d="M9 10h6" />
+                        <path d="M9 14h6" />
+                        <path d="M9 18h4" />
+                    </svg>
+                    <p>Nenhuma Tarafa</p>
+                    <p class="subtitle">Adicione tarefas para começar o foco.</p>
+                </div>
+
+                <div class="task-list-elements">
+
+                    <div class="card-header">
+                        <h3 class="contador-tasks">Tarefas adicionadas (0 tarefa(s))</h3>
+
+                        <div class="search-bar">
+                            <svg class="icon search-icon" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                            <input type="text" placeholder="busque a tarefa" class="search-input" />
+                            <svg class="icon filter-icon" viewBox="0 0 24 24" fill="none"
+                                stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                stroke-linejoin="round">
+                                <path d="M10 6L14 6"></path>
+                                <path d="M6 12L18 12"></path>
+                                <path d="M13 18L11 18"></path>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <button class="add-task-btn">+ Add Task</button>
+        </div>
+
+        <div class="card progress-card">
+            <div class="card-header">
+                <h3>Daily Progress</h3>
+            </div>
+            <div class="card-content">
+                <div class="circular-progress-display">
+                    <div class="circular-chart">
+                        <span class="progress-percentage">0%</span>
+                    </div>
+
+                    <div class="progress-info">
+                        <p class="tasks-done">0/0 tarefas concluídas</p>
+                        <p class="date-info" id="date-info"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card timer-card">
+            <div class="card-content">
+
+                <div class="timer-tabs">
+                    <button class="active" data-mode="ongoing">em andamento</button>
+                    <button data-mode="break">finalizado</button>
+                </div>
+
+                <div class="timer-display">
+                    <h1>25:00</h1>
+                </div>
+
+                <div class="timer-controls">
+                    <button class="control-btn primary">Start</button> 
+                    <button class="control-btn secondary" style="display: none;">Pause</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <section id="addTaskModal" class="modal-overlay" role="dialog"
+        aria-modal="true" aria-labelledby="titulo-tarefas">
+
+        <fieldset class="icones-tarefas">
+            <legend id="titulo-tarefas">Selecione a Tarefa</legend>
+
+            <button type="button" data-icon="laptop-minimal" aria-label="Tarefa de trabalho">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" 
+                    class="lucide lucide-laptop-minimal">
+                    <rect width="18" height="12" x="3" y="4" rx="2" ry="2" />
+                    <line x1="2" x2="22" y1="20" y2="20" />
+                </svg>
+                <p>Trabalho</p>
+            </button>
+
+            <button type="button" data-icon="gamepad-2" aria-label="Tarefa de jogos">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" 
+                    stroke-linejoin="round" class="lucide lucide-gamepad-2">
+                    <line x1="6" x2="10" y1="11" y2="11" />
+                    <line x1="8" x2="8" y1="9" y2="13" />
+                    <line x1="15" x2="15.01" y1="12" y2="12" />
+                    <line x1="18" x2="18.01" y1="10" y2="10" />
+                    <path d="M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258"/>
+                </svg>
+                <p>Jogos</p>
+            </button>
+
+            <button type="button" data-icon="dumbbell" aria-label="Tarefa de treino">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" class="lucide lucide-dumbbell">
+                    <path d="M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829z" />
+                    <path d="m2.5 21.5 1.4-1.4" />
+                    <path d="m20.1 3.9 1.4-1.4" />
+                    <path d="M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829z" />
+                    <path d="m9.6 14.4 4.8-4.8" />
+                </svg>
+                <p>Treino</p>
+            </button>
+
+            <button type="button" data-icon="cake-slice" aria-label="Tarefa de comida">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" 
+                    stroke-linejoin="round" class="lucide lucide-cake-slice">
+                    <path d="M16 13H3" />
+                    <path d="M16 17H3" />
+                    <path d="m7.2 7.9-3.388 2.5A2 2 0 0 0 3 12.01V20a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-8.654c0-2-2.44-6.026-6.44-8.026a1 1 0 0 0-1.082.057L10.4 5.6" />
+                    <circle cx="9" cy="7" r="2" />
+                </svg>
+                <p>Comida</p>
+            </button>
+
+            <button type="button" data-icon="folder-closed" aria-label="Outras tarefas">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                    fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" class="lucide lucide-folder-closed">
+                    <path d="M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z" />
+                    <path d="M2 10h20" />
+                </svg>
+                <p>Outros</p>
+            </button>
+        </fieldset>
+
+        <input id="nova-tarefa" type="text" placeholder="Digite o título da tarefa." />
+
+        <div class="remove-adc" role="group" aria-label="Ações do modal">
+            <button type="button">CANCELAR</button>
+            <button type="button" id="adicionar">ADICIONAR</button>
+        </div>
+
+    </section>
+    
+    <script src="https://unpkg.com/lucide@latest"></script> 
+    <script src="scripts.js"></script>
+</body>
+</html>

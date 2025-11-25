@@ -1,0 +1,741 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+/* ========================================================== */
+/* --- 1. VARIÁVEIS DE ESTILO (ROOT) --- */
+/* ========================================================== */
+:root {
+    --color-primary: #3e8ba9cf;
+    --color-primary-rgb: 62, 139, 169;
+    --color-card-bg: rgba(255, 255, 255, 0.85);
+    --color-light-gray: #eef2f6;
+    --color-text-secondary: #6b7280;
+    --color-success: #6adda0ec;
+    --color-success-rgb: 106, 218, 160;
+    --color-task-done: #9ca3af;
+    --border-radius: 20px;
+    --shadow-light: 0 10px 30px rgba(31, 38, 135, 0.15);
+    --card-padding: 25px; 
+}
+
+/* ========================================================== */
+/* --- 2. BASE & BACKGROUND --- */
+/* ========================================================== */
+body {
+    font-family: "Montserrat", sans-serif;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url(assents/oceano.jpg); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    z-index: -1;
+    filter: blur(5px);
+    transform: scale(1.02);
+}
+
+/* ========================================================== */
+/* --- 3. LAYOUT GRID (App Container) --- */
+/* ========================================================== */
+.app-container {
+    display: grid;
+    grid-template-columns: 2.2fr 3fr; 
+    grid-template-rows: auto 1fr; 
+    gap: 25px;
+    max-width: 1050px;
+    width: 90%;
+    height: 80vh; 
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.card {
+    background-color: var(--color-card-bg);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-light);
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: auto;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    transition: box-shadow 0.3s ease-out, transform 0.2s ease-out; 
+}
+
+.card:hover {
+    transform: scale(1.005); 
+    box-shadow: 0 15px 45px rgba(31, 38, 135, 0.25); 
+}
+
+
+.task-list-card {
+    grid-row: 1 / 3;
+    grid-column: 1 / 2;
+    display: flex; 
+    flex-direction: column; 
+}
+
+.progress-card {
+    grid-column: 2;
+    grid-row: 1; 
+    min-height: unset; 
+}
+
+.timer-card {
+    grid-column: 2;
+    grid-row: 2; 
+    display: flex; 
+    flex-direction: column;
+}
+
+.card-content {
+    flex-grow: 1; 
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    min-height: 0; 
+}
+
+.card-header {
+    margin-bottom: 20px; 
+    padding: var(--card-padding); 
+    padding-bottom: 0;
+    flex-shrink: 0; 
+}
+
+/* ========================================================== */
+/* --- 4. PROGRESSO (CÍRCULO) --- */
+/* ========================================================== */
+.progress-card .card-header {
+    padding: 8px var(--card-padding) 0px var(--card-padding) !important; 
+    margin-bottom: 0 !important; 
+}
+
+.progress-card .card-header h3 {
+    margin: 0 !important; 
+    padding: 0 !important;
+    font-size: 1rem; 
+    font-weight: 600;
+}
+
+.progress-card .card-content {
+    flex-grow: 0 !important; 
+    padding: 5px var(--card-padding) 10px var(--card-padding) !important; 
+}
+
+.circular-progress-display {
+    display: flex;
+    gap: 15px; 
+    align-items: center; 
+    margin: 0 !important; 
+    padding: 0 !important; 
+    flex-grow: 0; 
+}
+
+.circular-chart {
+    width: 85px; 
+    height: 85px;
+    border-radius: 50%;
+    --progresso-percentual: 0%; 
+    
+    background: radial-gradient(circle closest-side, white 65%, transparent 66% 100%),
+        conic-gradient(var(--color-primary) var(--progresso-percentual), var(--color-light-gray) var(--progresso-percentual));
+        
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    flex-shrink: 0;
+    transition: background 0.8s ease-in-out; 
+}
+
+.progress-percentage {
+    font-size: 1.35rem; 
+    font-weight: 700;
+    color: var(--color-primary);
+    transition: color 0.3s ease, font-size 0.3s ease;
+}
+
+.progress-info p {
+    margin: 0 !important; 
+    padding: 0 !important;
+    font-size: 0.85rem;
+    line-height: 1.3;
+    color: var(--color-text-secondary);
+}
+
+/* ========================================================== */
+/* --- 5. TIMER (POMODORO) --- */
+/* ========================================================== */
+.timer-card .card-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center; 
+    padding: var(--card-padding); 
+    flex-grow: 1; 
+}
+
+.timer-tabs {
+    display: flex;
+    gap: 0;
+    margin-bottom: 25px;
+    background: #f0f0f0;
+    border-radius: 30px;
+    padding: 5px;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.05);
+    width: fit-content;
+}
+
+.timer-tabs button {
+    background: transparent;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.timer-tabs button.active {
+    background: white;
+    color: var(--color-primary);
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.timer-tabs button:not(.active):hover {
+    background-color: rgba(255, 255, 255, 0.5);
+    color: #333;
+}
+
+.timer-display h1 {
+    transition: color 0.4s ease, transform 0.2s ease; 
+    font-size: 6.5rem;
+    font-weight: 900;
+    color: #333;
+    margin: 0;
+    margin-bottom: 25px;
+}
+
+
+@keyframes blink-success {
+    0%, 100% { 
+        color: #333; 
+    }
+    50% { 
+        color: var(--color-success);
+        transform: scale(1.03); 
+    }
+}
+
+.timer-display h1.blink {
+    animation: blink-success 0.6s ease-out 3; 
+}
+
+
+.control-btn {
+    border: none;
+    padding: 12px 30px;
+    border-radius: 30px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); 
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    text-shadow: 0 1px 1px rgba(0, 0, 0, 0.1);
+}
+
+.control-btn.primary {
+    background-color: var(--color-success);
+    box-shadow: 0 6px 20px rgba(var(--color-success-rgb), 0.4);
+}
+
+.control-btn.primary:hover {
+    background-color: #5ab188;
+    box-shadow: 0 8px 25px rgba(var(--color-success-rgb), 0.6);
+    transform: translateY(-2px);
+}
+
+
+.control-btn.secondary {
+    background-color: transparent;
+    color: var(--color-primary);
+    border: 2px solid var(--color-primary);
+    box-shadow: none; 
+    font-weight: 600;
+}
+
+.control-btn.secondary:hover {
+    background-color: var(--color-primary);
+    color: white;
+    box-shadow: 0 4px 15px rgba(var(--color-primary-rgb), 0.3);
+    transform: translateY(-1px);
+}
+
+/* ========================================================== */
+/* --- 6. TASK LIST --- */
+/* ========================================================== */
+.empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-grow: 1;
+    text-align: center;
+    color: var(--color-text-secondary);
+    opacity: 0.7;
+    padding: 40px 0;
+}
+
+.task-list-elements {
+    display: none; 
+    flex-grow: 1;
+    overflow-y: auto;
+    min-height: 0; 
+    margin: 0; 
+    padding: 0 0 15px 0; 
+}
+
+.search-bar {
+    display: flex;
+    align-items: center;
+    background-color: var(--color-light-gray);
+    border-radius: 12px;
+    padding: 8px 15px;
+    margin: 15px 0; 
+    flex-shrink: 0; 
+    transition: background-color 0.3s ease;
+}
+
+.search-input {
+    flex-grow: 1;
+    border: none;
+    background: none;
+    padding: 0 10px;
+    font-size: 14px;
+    outline: none;
+}
+
+.icon {
+    width: 20px;
+    height: 20px;
+    color: var(--color-text-secondary);
+    flex-shrink: 0;
+}
+
+
+.task-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px var(--card-padding); 
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    transition: opacity 0.3s ease, background-color 0.3s ease;
+}
+
+.task-item:last-child {
+    border-bottom: none;
+}
+
+
+.task-leading-group {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    flex-shrink: 0;
+}
+
+.task-checkbox {
+    appearance: none;
+    min-width: 24px;
+    height: 24px;
+    border: 2px solid var(--color-text-secondary);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.task-checkbox:checked {
+    background-color: var(--color-success);
+    border-color: var(--color-success);
+}
+
+.task-checkbox:checked::after {
+    content: "✔";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: white;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+
+.category-icon-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: var(--color-light-gray);
+    border-radius: 10px;
+    flex-shrink: 0;
+    transition: background-color 0.3s ease;
+}
+
+.category-icon-container svg {
+    width: 24px;
+    height: 24px;
+    stroke-width: 2.5;
+    color: #8c8f94;
+}
+
+
+.task-content-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    flex-grow: 1;
+    margin: 0 15px;
+}
+
+.task-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: color 0.3s ease; 
+}
+
+.task-status {
+    font-size: 0.8rem;
+    color: var(--color-text-secondary);
+    font-weight: 500;
+    margin-top: 2px;
+    transition: color 0.3s ease, font-weight 0.3s ease;
+}
+
+
+.task-trailing-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 2px;
+    flex-shrink: 0;
+    min-width: 70px;
+}
+
+.task-time {
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+    font-weight: 500;
+    line-height: 1.2;
+}
+
+
+.task-item.task-done {
+    opacity: 0.8;
+}
+
+.task-item.task-done .task-title {
+    color: var(--color-task-done);
+    text-decoration: line-through;
+    text-decoration-color: rgba(var(--color-task-done), 0.7);
+    transition: text-decoration 0.3s ease;
+}
+
+.task-item.task-done .task-status {
+    color: var(--color-success);
+    font-weight: 600;
+}
+
+
+.delete-task-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+    margin: 0;
+    flex-shrink: 0;
+    opacity: 0.1;
+    transition: opacity 0.3s ease, transform 0.2s ease, color 0.2s ease;
+    outline: none;
+    align-self: flex-end;
+}
+
+.task-item:hover .delete-task-btn {
+    opacity: 0.5;
+}
+
+
+.add-task-btn {
+    width: 100%;
+    display: block;
+    margin: 0;
+    border: none;
+    padding: 15px 0;
+    background-color: var(--color-success);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s; 
+    border-bottom-left-radius: var(--border-radius);
+    border-bottom-right-radius: var(--border-radius);
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    outline: none;
+    flex-shrink: 0;
+}
+
+.add-task-btn:hover {
+    background-color: #5ab188;
+    transform: translateY(-1px); 
+}
+
+/* ========================================================== */
+/* --- 7. MODAL ADICIONAR TAREFA --- */
+/* ========================================================== */
+#addTaskModal {
+    background-color: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    width: min(90%, 500px);
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 1000;
+    display: none; 
+    flex-direction: column;
+    align-items: center;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+    padding: 30px 25px;
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+}
+
+.icones-tarefas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 25px;
+    padding: 0;
+    border: none;
+    width: 100%;
+}
+
+.icones-tarefas legend {
+    margin-bottom: 20px;
+    font-weight: 700;
+    color: #333;
+    width: 100%;
+    text-align: center;
+    font-size: 1.15rem;
+}
+
+.icones-tarefas button {
+    background: var(--color-light-gray);
+    padding: 10px 5px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    min-width: 70px;
+    max-width: 85px;
+    flex-grow: 1;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: #444;
+}
+
+.icones-tarefas button:hover {
+    background-color: #e4e6ea;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.icones-tarefas button.selected-category {
+    background-color: var(--color-primary);
+    color: white;
+    box-shadow: 0 6px 15px rgba(var(--color-primary-rgb), 0.3);
+    border-color: var(--color-primary);
+    transform: scale(1.05); 
+    font-weight: 600;
+}
+
+.icones-tarefas button.selected-category svg {
+    color: white;
+}
+
+.icones-tarefas button p {
+    margin: 3px 0 0;
+}
+
+#addTaskModal input {
+    padding: 12px 15px;
+    margin: 15px 0 25px;
+    border-radius: 15px;
+    width: 85%;
+    max-width: 400px;
+    border: 1px solid #dcdcdc;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.03);
+    font-size: 0.95rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+#addTaskModal input:focus {
+    border-color: var(--color-primary);
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(var(--color-primary-rgb), 0.2);
+}
+
+
+#addTaskModal input.input-error {
+    border-color: #ef4444 !important; 
+    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.3) !important;
+}
+
+.remove-adc {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    width: 85%;
+    max-width: 400px;
+    margin-top: 10px;
+}
+
+.remove-adc button {
+    padding: 10px 20px;
+    border-radius: 30px;
+    font-weight: 700;
+    flex-grow: 1;
+    border: none;
+    transition: transform 0.1s, box-shadow 0.2s, background-color 0.2s;
+}
+
+.remove-adc button:first-child {
+    background-color: #e5e7eb;
+    color: #4b5563;
+}
+
+.remove-adc button:first-child:hover {
+    background-color: #d1d5db;
+    transform: translateY(-1px);
+}
+
+.remove-adc #adicionar {
+    background-color: var(--color-success);
+    color: white;
+    box-shadow: 0 4px 10px rgba(var(--color-success-rgb), 0.3);
+}
+
+.remove-adc #adicionar:hover {
+    background-color: #5ab188;
+    box-shadow: 0 6px 15px rgba(var(--color-success-rgb), 0.5);
+    transform: translateY(-1px);
+}
+
+
+.icones-tarefas.input-error button {
+    border: 2px solid #ef4444 !important;
+}
+
+
+/* ========================================================== */
+/* --- 8. BARRA DE SCROLL PERSONALIZADA (Webkit)
+/* ========================================================== */
+
+.task-list-elements::-webkit-scrollbar {
+    width: 8px; 
+    height: 8px;
+}
+
+
+.task-list-elements::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.05); 
+    border-radius: 10px;
+}
+
+
+.task-list-elements::-webkit-scrollbar-thumb {
+    background: rgba(156, 163, 175, 0.5); 
+    border-radius: 10px;
+    transition: background 0.3s ease;
+}
+
+
+.task-list-elements::-webkit-scrollbar-thumb:hover {
+    background: rgba(156, 163, 175, 0.8); 
+}
+
+
+/* ========================================================== */
+/* --- 9. RESPONSIVIDADE --- */
+/* ========================================================== */
+@media (max-width: 900px) {
+    .app-container {
+        height: auto; 
+        grid-template-columns: 1fr;
+        grid-template-rows: auto;
+        grid-template-areas:
+            "progress"
+            "timer"
+            "tasks";
+        gap: 20px;
+        padding: 15px;
+        width: 95%;
+    }
+
+    .task-list-card {
+        grid-area: tasks;
+    }
+
+    .progress-card {
+        grid-area: progress;
+    }
+
+    .timer-card {
+        grid-area: timer;
+    }
+
+    .card {
+        min-height: auto;
+    }
+    
+    .timer-display h1 {
+        font-size: 5rem;
+    }
+}
